@@ -1,0 +1,137 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Suggestions - Sarva Shiksha Abhiyan</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e6f2ff;
+            margin: 0;
+        }
+
+        header {
+            background-color: #003366;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        nav {
+            background-color: #0066cc;
+            text-align: center;
+            padding: 12px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        .container {
+            background-color: white;
+            width: 80%;
+            margin: 25px auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input, textarea {
+            width: 95%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #999;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        button {
+            background-color: #0066cc;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #003366;
+        }
+
+        footer {
+            background-color: #003366;
+            color: white;
+            text-align: center;
+            padding: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Suggestions</h1>
+    <p>Sarva Shiksha Abhiyan</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="intro.html">Introduction</a>
+    <a href="areas.html">Areas Affected</a>
+    <a href="advantages.html">Advantages</a>
+    <a href="roles.html">Roles</a>
+    <a href="suggestion.html">Suggestions</a>
+</nav>
+
+<div class="container">
+    <h2>Share Your Suggestions</h2>
+    <p>Your ideas can help improve education for every child.</p>
+
+    <form onsubmit="submitSuggestion(event)">
+        <label><b>Enter Your Name:</b></label><br>
+        <input type="text" id="name" placeholder="Write your name here" required>
+
+        <br>
+
+        <label><b>Write Your Suggestion:</b></label><br>
+        <textarea id="suggestion"
+            placeholder="Write your suggestion here..."
+            required></textarea>
+
+        <br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <p id="message"></p>
+</div>
+
+<footer>
+    <p>School Project on Sarva Shiksha Abhiyan</p>
+</footer>
+
+<script>
+    function submitSuggestion(event) {
+        event.preventDefault();
+
+        let name = document.getElementById("name").value;
+
+        document.getElementById("message").innerHTML =
+            "Thank you, " + name + "! Your suggestion has been submitted.";
+
+        document.getElementById("name").value = "";
+        document.getElementById("suggestion").value = "";
+    }
+</script>
+
+</body>
+</html>
